@@ -1,0 +1,235 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f172a;
+  overflow: hidden;
+  position: relative;
+  color: #fff;
+}
+
+/* Background animated shapes */
+.background-shapes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: float 10s infinite alternate;
+}
+
+.shape-1 {
+  width: 300px;
+  height: 300px;
+  background: #3b82f6;
+  top: 10%;
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 400px;
+  height: 400px;
+  background: #8b5cf6;
+  bottom: 10%;
+  right: 15%;
+  animation-delay: -3s;
+}
+
+.shape-3 {
+  width: 250px;
+  height: 250px;
+  background: #ec4899;
+  top: 40%;
+  left: 60%;
+  animation-delay: -7s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(30px, 50px) scale(1.1);
+  }
+}
+
+#app {
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 30px;
+  padding: 25px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.125);
+}
+
+.glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.display {
+  width: 100%;
+  margin-bottom: 25px;
+  text-align: right;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.history {
+  font-size: 1rem;
+  color: #94a3b8;
+  height: 20px;
+  margin-bottom: 5px;
+  font-weight: 300;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.history::-webkit-scrollbar {
+  display: none;
+}
+
+.current {
+  font-size: 3.5rem;
+  color: #f8fafc;
+  font-weight: 500;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.current::-webkit-scrollbar {
+  display: none;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.key {
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: #f8fafc;
+  cursor: pointer;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.key:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.key:active {
+  transform: translateY(0) scale(0.95);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.key.operator {
+  color: #38bdf8;
+  font-size: 1.8rem;
+  font-weight: 400;
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.key.operator:hover {
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.key.action {
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.1);
+}
+
+.key.action:hover {
+  background: rgba(251, 113, 133, 0.2);
+}
+
+.key.equals {
+  color: white;
+  grid-row: span 2;
+  border-radius: 40px;
+  aspect-ratio: auto;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  font-size: 2rem;
+  font-weight: 400;
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.5);
+  border: none;
+}
+
+.key.equals:hover {
+  background: linear-gradient(135deg, #4f8bf9, #9d75f7);
+  box-shadow: 0 15px 30px -5px rgba(139, 92, 246, 0.6);
+}
+
+.key.zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  border-radius: 40px;
+  justify-content: flex-start;
+  padding-left: 30px;
+}
+
+/* Animations for display changes */
+@keyframes pop {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+  animation: pop 0.15s ease-out;
+}
+
+/* Responsive adjustment for very small screens */
+@media (max-width: 400px) {
+  .calculator {
+    padding: 15px;
+    border-radius: 20px;
+  }
+  
+  .keypad {
+    gap: 10px;
+  }
+  
+  .current {
+    font-size: 3rem;
+  }
+}
